@@ -18,6 +18,7 @@ Sidequest Week 3
 
 ## Setup and Interaction Instructions
 
+Press the button to start. Make decisions by pressing the 1,2 or 3 key on your keyboard.
 ---
 
 ## Assets
