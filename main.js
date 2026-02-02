@@ -21,7 +21,7 @@
 //
 // We store the “name” of the current screen as a string.
 // Only one screen should be active at a time.
-let currentScreen = "start"; // "start" | "instr" | "game" | "win" | "lose"
+let currentScreen = "start"; // "start" | "findBlob" | "askBlob" | "petBlob" | "cookieChoice" | "endingGood" | "endingNeutral" | "endingIgnored" | "gameOver"
 
 // ------------------------------
 // setup() runs ONCE at the beginning
@@ -43,16 +43,24 @@ function setup() {
 function draw() {
   // Each screen file defines its own draw function:
   //   start.js         → drawStart()
-  //   instructions.js  → drawInstr()
-  //   game.js          → drawGame()
-  //   win.js           → drawWin()
-  //   lose.js          → drawLose()
+  //   findBlob.js      → drawFindBlob()
+  //   askBlob.js       → drawAskBlob()
+  //   petBlob.js       → drawPetBlob()
+  //   cookieChoice.js  → drawCookieChoice()
+  //   win.js           → drawWin() (endingGood)
+  //   endingNeutral.js → drawEndingNeutral()
+  //   endingIgnored.js → drawEndingIgnored()
+  //   lose.js          → drawLose() (gameOver)
 
   if (currentScreen === "start") drawStart();
-  else if (currentScreen === "instr") drawInstr();
-  else if (currentScreen === "game") drawGame();
-  else if (currentScreen === "win") drawWin();
-  else if (currentScreen === "lose") drawLose();
+  else if (currentScreen === "findBlob") drawFindBlob();
+  else if (currentScreen === "askBlob") drawAskBlob();
+  else if (currentScreen === "petBlob") drawPetBlob();
+  else if (currentScreen === "cookieChoice") drawCookieChoice();
+  else if (currentScreen === "endingGood") drawWin();
+  else if (currentScreen === "endingNeutral") drawEndingNeutral();
+  else if (currentScreen === "endingIgnored") drawEndingIgnored();
+  else if (currentScreen === "gameOver") drawLose();
 
   // (Optional teaching note)
   // This “if/else chain” is a very common early approach.
@@ -68,18 +76,24 @@ function draw() {
 function mousePressed() {
   // Each screen *may* define a mouse handler:
   // start.js         → startMousePressed()
-  // instructions.js  → instrMousePressed()
-  // game.js          → gameMousePressed()
+  // findBlob.js      → findBlobMousePressed()
+  // askBlob.js       → askBlobMousePressed()
+  // petBlob.js       → petBlobMousePressed()
+  // cookieChoice.js  → cookieChoiceMousePressed()
   // win.js           → winMousePressed()
+  // endingNeutral.js → endingNeutralMousePressed()
+  // endingIgnored.js → endingIgnoredMousePressed()
   // lose.js          → loseMousePressed()
 
   if (currentScreen === "start") startMousePressed();
-  else if (currentScreen === "instr") instrMousePressed();
-  else if (currentScreen === "game") gameMousePressed();
-  // The ?.() means “call this function only if it exists”
-  // This prevents errors if a screen doesn’t implement a handler.
-  else if (currentScreen === "win") winMousePressed?.();
-  else if (currentScreen === "lose") loseMousePressed?.();
+  else if (currentScreen === "findBlob") findBlobMousePressed?.();
+  else if (currentScreen === "askBlob") askBlobMousePressed?.();
+  else if (currentScreen === "petBlob") petBlobMousePressed?.();
+  else if (currentScreen === "cookieChoice") cookieChoiceMousePressed?.();
+  else if (currentScreen === "endingGood") winMousePressed?.();
+  else if (currentScreen === "endingNeutral") endingNeutralMousePressed?.();
+  else if (currentScreen === "endingIgnored") endingIgnoredMousePressed?.();
+  else if (currentScreen === "gameOver") loseMousePressed?.();
 }
 
 // ------------------------------
@@ -89,16 +103,24 @@ function mousePressed() {
 function keyPressed() {
   // Each screen *may* define a key handler:
   // start.js         → startKeyPressed()
-  // instructions.js  → instrKeyPressed()
-  // game.js          → gameKeyPressed()
+  // findBlob.js      → findBlobKeyPressed()
+  // askBlob.js       → askBlobKeyPressed()
+  // petBlob.js       → petBlobKeyPressed()
+  // cookieChoice.js  → cookieChoiceKeyPressed()
   // win.js           → winKeyPressed()
+  // endingNeutral.js → endingNeutralKeyPressed()
+  // endingIgnored.js → endingIgnoredKeyPressed()
   // lose.js          → loseKeyPressed()
 
   if (currentScreen === "start") startKeyPressed();
-  else if (currentScreen === "instr") instrKeyPressed();
-  else if (currentScreen === "game") gameKeyPressed?.();
-  else if (currentScreen === "win") winKeyPressed?.();
-  else if (currentScreen === "lose") loseKeyPressed?.();
+  else if (currentScreen === "findBlob") findBlobKeyPressed?.();
+  else if (currentScreen === "askBlob") askBlobKeyPressed?.();
+  else if (currentScreen === "petBlob") petBlobKeyPressed?.();
+  else if (currentScreen === "cookieChoice") cookieChoiceKeyPressed?.();
+  else if (currentScreen === "endingGood") winKeyPressed?.();
+  else if (currentScreen === "endingNeutral") endingNeutralKeyPressed?.();
+  else if (currentScreen === "endingIgnored") endingIgnoredKeyPressed?.();
+  else if (currentScreen === "gameOver") loseKeyPressed?.();
 }
 
 // ------------------------------------------------------------

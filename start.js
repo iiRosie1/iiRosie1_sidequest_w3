@@ -18,7 +18,7 @@ function drawStart() {
   fill(30, 50, 60);
   textSize(46);
   textAlign(CENTER, CENTER);
-  text("Win or Lose", width / 2, 180);
+  text("Find a Blob", width / 2, 180);
 
   // ---- Buttons (data only) ----
   // These objects store the position/size/label for each button.
@@ -32,23 +32,13 @@ function drawStart() {
     label: "START",
   };
 
-  const instrBtn = {
-    x: width / 2,
-    y: 430,
-    w: 240,
-    h: 80,
-    label: "INSTRUCTIONS",
-  };
-
-  // Draw both buttons
+  // Draw button
   drawButton(startBtn);
-  drawButton(instrBtn);
 
   // ---- Cursor feedback ----
-  // If the mouse is over either button, show a hand cursor
+  // If the mouse is over the button, show a hand cursor
   // so the player knows it is clickable.
-  const over = isHover(startBtn) || isHover(instrBtn);
-  cursor(over ? HAND : ARROW);
+  cursor(isHover(startBtn) ? HAND : ARROW);
 }
 
 // ------------------------------------------------------------
@@ -58,15 +48,10 @@ function drawStart() {
 function startMousePressed() {
   // For input checks, we only need x,y,w,h (label is optional)
   const startBtn = { x: width / 2, y: 320, w: 240, h: 80 };
-  const instrBtn = { x: width / 2, y: 430, w: 240, h: 80 };
 
-  // If START is clicked, go to the game screen
+  // If START is clicked, go to the findBlob screen
   if (isHover(startBtn)) {
-    currentScreen = "game";
-  }
-  // If INSTRUCTIONS is clicked, go to the instructions screen
-  else if (isHover(instrBtn)) {
-    currentScreen = "instr";
+    currentScreen = "findBlob";
   }
 }
 
@@ -78,12 +63,33 @@ function startMousePressed() {
 // - I opens instructions
 function startKeyPressed() {
   if (keyCode === ENTER) {
-    currentScreen = "game";
+    currentScreen = "findBlob";
   }
+}
 
-  if (key === "i" || key === "I") {
-    currentScreen = "instr";
-  }
+// ------------------------------------------------------------
+// Helper: drawBlob()
+// ------------------------------------------------------------
+// Draws a simple blob creature at the specified position
+// This is a shared helper function used across multiple scenes
+function drawBlob(x, y, size, blobColor) {
+  noStroke();
+  fill(blobColor);
+  
+  // Main blob body (ellipse)
+  ellipse(x, y, size, size * 0.9);
+  
+  // Simple eyes
+  fill(0);
+  ellipse(x - size * 0.2, y - size * 0.1, size * 0.15, size * 0.15);
+  ellipse(x + size * 0.2, y - size * 0.1, size * 0.15, size * 0.15);
+  
+  // Simple mouth (smile)
+  noFill();
+  stroke(0);
+  strokeWeight(2);
+  arc(x, y + size * 0.1, size * 0.3, size * 0.2, 0, PI);
+  noStroke();
 }
 
 // ------------------------------------------------------------
